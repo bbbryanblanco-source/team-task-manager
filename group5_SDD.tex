@@ -31,7 +31,7 @@
   \vspace{1cm}
   {\large \docdate\par}
   \vfill
-  {\large Version 1.0}
+  {\large Version 4.0}
 \end{titlepage}
 
 %-----------------------------------------------------------
@@ -51,6 +51,9 @@
   \textbf{Version} & \textbf{Description of What Was Added} & \textbf{Date Added} \\
   \midrule
   1.0 & Initial version of the SDD for Snapshot 1 & \docdate \\
+    2.0 & Snapshot 2: added the technology stack section and login/task details & \docdate \\
+  3.0 & Snapshot 3: added due dates to the Tasks table and the task assignment flow & \docdate \\
+  4.0 & Snapshot 4: added Notifications and Team Board tables for reminders and shared boards & \docdate \\
   \bottomrule
 \end{tabularx}
 \newpage
@@ -109,6 +112,13 @@ A typical interaction works as follows:
         container, so the whole system can be started the same way on any
         machine.
 \end{description}
+\subsection{Technology Stack}
+\begin{description}
+  \item[Frontend:] HTML, CSS, Bootstrap 5, served by Nginx.
+  \item[Backend:] Java 17, Spring Boot, Spring Data JPA (REST API).
+  \item[Database:] PostgreSQL 15.
+  \item[Containers:] Docker and Docker Compose.
+\end{description}
 
 %-----------------------------------------------------------
 % 3. USER INTERFACE
@@ -128,7 +138,7 @@ A typical interaction works as follows:
 \end{enumerate}
 
 \subsection{Database Design and Explanation}
-The PostgreSQL database stores the information the app needs. It has two
+The PostgreSQL database stores the information the app needs. It has four
 main tables, described below.
 
 \begin{tabularx}{\textwidth}{l X}
@@ -137,7 +147,12 @@ main tables, described below.
   \midrule
   Users & Stores accounts. Fields: id, name, email, password hash. \\
   Tasks & Stores tasks. Fields: id, title, description, completion status,
-          created by (user id), assigned to (user id). \\
+          due date, created by (user id), assigned to (user id). \\
+  Notifications & Stores reminders for upcoming due dates. Fields: id,
+          user id, task id, message, sent time. \\
+  Team Boards & Stores shared boards that group tasks. Fields: id, board
+          name, created by (user id). Tasks gain a board id field to link
+          them to a board. \\
   \bottomrule
 \end{tabularx}
 
