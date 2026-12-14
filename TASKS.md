@@ -12,7 +12,7 @@ Files: group5_SRS.tex, group5_SDD.tex.
 - Thu Dec 17: collect clips, join them, upload to YouTube (unlisted).
 - Before submitting: add the professor to Jira, test the Jira and YouTube links in an incognito window.
 
-## NAME 2: Snapshot Objectives + README
+## Felix: Snapshot Objectives + README
 Job: finish two short documents (about 1 page each) that describe what each snapshot was for and how a user would use the project. Both files already have a starting version to work on and fill out
 Files: SnapshotObjectives.tex, README.tex. Try to get done by Tue Dec 15.
 
