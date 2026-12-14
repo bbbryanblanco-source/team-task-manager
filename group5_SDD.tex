@@ -1,0 +1,163 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% ---- Fill these in ----
+\newcommand{\groupnumber}{5}
+\newcommand{\teamname}{Rocket Developers}
+\newcommand{\docdate}{December 2026}
+% Highlights anything still to be filled in by the group
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+%-----------------------------------------------------------
+% COVER PAGE
+%-----------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Software Design Document\par}
+  \vspace{1cm}
+  {\Large Team Task Manager\par}
+  \vspace{2cm}
+  {\large Team Name: \teamname\par}
+  {\large Group \groupnumber\par}
+  \vspace{1cm}
+  {\large \docdate\par}
+  \vfill
+  {\large Version 1.0}
+\end{titlepage}
+
+%-----------------------------------------------------------
+% TABLE OF CONTENTS (auto-generated)
+%-----------------------------------------------------------
+\tableofcontents
+\newpage
+
+%-----------------------------------------------------------
+% VERSION DESCRIPTION
+%-----------------------------------------------------------
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+
+\begin{tabularx}{\textwidth}{l X l}
+  \toprule
+  \textbf{Version} & \textbf{Description of What Was Added} & \textbf{Date Added} \\
+  \midrule
+  1.0 & Initial version of the SDD for Snapshot 1 & \docdate \\
+  \bottomrule
+\end{tabularx}
+\newpage
+
+%-----------------------------------------------------------
+% 1. INTRODUCTION
+%-----------------------------------------------------------
+\section{Introduction}
+
+\subsection{Purpose of the Document}
+This Software Design Document (SDD) describes how the Team Task Manager is
+designed and built. It explains the system's architecture, its components,
+its user interface, and its database, so the team can implement the
+requirements listed in the SRS.
+
+\subsection{Intended Audience}
+This document is intended for the development team, the instructor 
+and grader of the course, and any future contributors who need to understand how the system
+is organized.
+
+\subsection{Overview of the System}
+Team Task Manager is a web application where users log in, create tasks,
+assign them to teammates, and mark them completed. The planned features include
+due dates and reminders, followed by shared team boards. The system has a
+frontend, a backend, and a database, each running in its own Docker container.
+
+%-----------------------------------------------------------
+% 2. SYSTEM ARCHITECTURE
+%-----------------------------------------------------------
+\section{System Architecture}
+
+\subsection{Workflow of the System}
+A typical interaction works as follows:
+\begin{enumerate}
+  \item The user opens the web app in a browser and logs in.
+  \item The frontend sends the login request to the backend through the
+        REST API.
+  \item The backend checks the credentials against the database and returns
+        the result.
+  \item The user creates a task and assigns it to a teammate; the frontend
+        sends this to the backend, which saves it in the database.
+  \item The teammate sees the assigned task and marks it complete; the
+        backend updates the task's status in the database.
+\end{enumerate}
+
+\subsection{System Components}
+\begin{description}
+  \item[Client-side (frontend):] the web interface the user sees in the
+        browser, covering login, task creation, task assignment, and task
+        lists.
+  \item[Server-side (backend):] handles authentication, task logic, and
+        communication with the database. It exposes a REST API that the
+        frontend calls over HTTP.
+  \item[Database:] a PostgreSQL database that stores users and tasks.
+  \item[Docker:] the frontend, backend, and database run in their own
+        container, so the whole system can be started the same way on any
+        machine.
+\end{description}
+
+%-----------------------------------------------------------
+% 3. USER INTERFACE
+%-----------------------------------------------------------
+\section{User Interface}
+
+\subsection{How to Use the System}
+\begin{enumerate}
+  \item \textbf{Log in:} enter your credentials on the login page.
+  \item \textbf{Create a task:} enter a title and description and save it.
+  \item \textbf{Assign a task:} choose a teammate to assign the task to.
+  \item \textbf{Complete a task:} mark the task complete when it is done.
+  \item \textbf{Due dates and reminders:} set a due date on a task and
+        receive an in-app notification as it approaches.
+  \item \textbf{Team board:} view the team's tasks together on a shared
+        board.
+\end{enumerate}
+
+\subsection{Database Design and Explanation}
+The PostgreSQL database stores the information the app needs. It has two
+main tables, described below.
+
+\begin{tabularx}{\textwidth}{l X}
+  \toprule
+  \textbf{Table} & \textbf{Purpose and Main Fields} \\
+  \midrule
+  Users & Stores accounts. Fields: id, name, email, password hash. \\
+  Tasks & Stores tasks. Fields: id, title, description, completion status,
+          created by (user id), assigned to (user id). \\
+  \bottomrule
+\end{tabularx}
+
+%-----------------------------------------------------------
+% 4. GLOSSARY
+%-----------------------------------------------------------
+\section{Glossary}
+
+\begin{tabularx}{\textwidth}{l X}
+  \toprule
+  \textbf{Acronym} & \textbf{Meaning} \\
+  \midrule
+  SRS & Software Requirement Specification \\
+  SDD & Software Design Document \\
+  UI  & User Interface \\
+  API & Application Programming Interface \\
+  DB  & Database \\
+  HTTP & Hypertext Transfer Protocol \\
+  REST & Representational State Transfer \\
+  \bottomrule
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+% ---- Fill these in ----
+\newcommand{\groupnumber}{5}
+\newcommand{\teamname}{Rocket Developers}
+\newcommand{\docdate}{December 2026}
+% Highlights anything still to be filled in by the group
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+%-----------------------------------------------------------
+% COVER PAGE
+%-----------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Software Requirement Specification\par}
+  \vspace{1cm}
+  {\Large Team Task Manager\par}
+  \vspace{2cm}
+  {\large Team Name: \teamname\par}
+  {\large Group \groupnumber\par}
+  \vspace{1cm}
+  {\large \docdate\par}
+  \vfill
+  {\large Version 1.0}
+\end{titlepage}
+
+%-----------------------------------------------------------
+% TABLE OF CONTENTS (auto-generated)
+%-----------------------------------------------------------
+\tableofcontents
+\newpage
+
+%-----------------------------------------------------------
+% VERSION DESCRIPTION
+%-----------------------------------------------------------
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+
+\begin{tabularx}{\textwidth}{l X l}
+  \toprule
+  \textbf{Version} & \textbf{Description of What Was Added} & \textbf{Date Added} \\
+  \midrule
+  1.0 & Initial version of the SRS for Snapshot 1 & \docdate \\
+  \bottomrule
+\end{tabularx}
+\newpage
+
+%-----------------------------------------------------------
+% 1. INTRODUCTION
+%-----------------------------------------------------------
+\section{Introduction}
+
+\subsection{Purpose of the Document}
+This Software Requirement Specification (SRS) describes what the Team Task
+Manager must do. It defines the requirements for Snapshot 1 so that the team
+has a shared, written agreement on the software's behavior before and during
+development.
+
+\subsection{Intended Audience}
+This document is intended for the development team, the course instructor
+and grader, and any future contributors to the project.
+
+\subsection{Overview of the Software}
+Team Task Manager is a web application where users log in, create tasks,
+assign them to teammates, and mark them complete. Planned features include
+due dates and reminders, followed by shared team boards. The system is split
+into a frontend, a backend, and a database, and is designed to run in Docker
+containers.
+
+%-----------------------------------------------------------
+% 2. EXTERNAL INTERFACE REQUIREMENTS
+%-----------------------------------------------------------
+\section{External Interface Requirements}
+
+\subsection{User Interface}
+Users interact with the software through a web browser. The interface must
+allow a user to:
+\begin{itemize}
+  \item Log in to their account.
+  \item Create a task with a title and description.
+  \item Assign a task to a teammate.
+  \item Mark a task as complete.
+  \item View their own tasks and the tasks assigned to them.
+  \item Set a due date and receive reminders.
+  \item View a shared team board.
+\end{itemize}
+
+\subsection{Software Interfaces}
+\begin{itemize}
+  \item \textbf{Frontend to Backend:} the frontend communicates with the
+        backend over HTTP using a REST API. For example, the frontend sends
+        a request to create a task, and the backend responds with the saved
+        task.
+  \item \textbf{Backend to Database:} the backend stores and retrieves users
+        and tasks from the PostgreSQL database.
+  \item \textbf{Containerization:} the frontend, backend, and database each
+        run in their own Docker container.
+  \item \textbf{Reminders (planned):} users will be notified of upcoming
+        due dates through in-app notifications.
+\end{itemize}
+
+%-----------------------------------------------------------
+% 3. LEGAL AND ETHICAL CONSIDERATIONS
+%-----------------------------------------------------------
+\section{Legal and Ethical Considerations}
+
+\subsection{Data Storage and Privacy}
+The system stores the following data:
+\begin{itemize}
+  \item \textbf{User accounts:} name, email address, and a password hash.
+  \item \textbf{Tasks:} title, description, completion status, the user who
+        created the task, and the user it is assigned to.
+\end{itemize}
+Passwords must never be stored in plain text, and users should only be able
+to see tasks they created, were assigned, or share through a team.
+
+\subsection{Legal and Ethical Issues}
+\begin{itemize}
+  \item \textbf{User consent:} users should be told what data is collected
+        and why when they create an account.
+  \item \textbf{Data protection:} personal data must be protected from
+        unauthorized access, and users should be able to request deletion of
+        their account and data.
+  \item \textbf{Task visibility:} assigning a task to a teammate shares its
+        contents with that person, so users should understand who can see
+        what they write.
+  \item \textbf{Third-party resources:} any libraries or assets used must
+        be used within their licenses.
+\end{itemize}
+
+%-----------------------------------------------------------
+% 4. GLOSSARY
+%-----------------------------------------------------------
+\section{Glossary}
+
+\begin{tabularx}{\textwidth}{l X}
+  \toprule
+  \textbf{Acronym} & \textbf{Meaning} \\
+  \midrule
+  SRS & Software Requirement Specification \\
+  SDD & Software Design Document \\
+  UI  & User Interface \\
+  API & Application Programming Interface \\
+  DB  & Database \\
+  HTTP & Hypertext Transfer Protocol \\
+  REST & Representational State Transfer \\
+  \bottomrule
+\end{tabularx}
+
+\end{document}
