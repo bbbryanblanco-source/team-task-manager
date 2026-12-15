@@ -65,7 +65,7 @@ Start here:
 3. Create 3-5 tasks in each sprint (Create button). Examples: "Write login page spec", "Write database section of SDD", "Run Snapshot 2 tests". Assign each task to a teammate.
 4. Create 2-3 bug tickets for weak areas, for example "Reminders may arrive late" or "Password reset not planned". Set the issue type to Bug.
 5. Start the first sprints and drag finished tasks to Done so the board shows progress.
-6. TestRail: ask groupchat for access if you don't have it. Create about 8 test cases: login with valid user, login with wrong password, create task, assign task, mark task complete, set due date, reminder shows up, team board shows tasks.
+6. TestRail: log in at group5rocketdevs.testrail.io (ask in groupchat for invite access). Create about 8 test cases: login with valid user, login with wrong password, create task, assign task, mark task complete, set due date, reminder shows up, team board shows tasks.
 7. Make a test run for Snapshots 2, 3 and 4. Mark most as Passed and 1-2 as Failed, so there is something to explain in the video. Export each run report as PDF into the testrail/ folder. Export one more summary report as the fourth document.
 8. Draw the workflow diagram at diagrams.net (draw.io): User, browser (frontend container), backend API container, database container. Under each box write what it can access. Export as PNG into workflow/.
 9. git add testrail workflow, git commit -m "Add test reports and diagram", git push -u origin yourname-work
