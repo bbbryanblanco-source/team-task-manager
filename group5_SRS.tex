@@ -30,7 +30,7 @@
   \vspace{1cm}
   {\large \docdate\par}
   \vfill
-  {\large Version 1.0}
+  {\large Version 4.0}
 \end{titlepage}
 
 %-----------------------------------------------------------
@@ -50,6 +50,9 @@
   \textbf{Version} & \textbf{Description of What Was Added} & \textbf{Date Added} \\
   \midrule
   1.0 & Initial version of the SRS for Snapshot 1 & \docdate \\
+  2.0 & Snapshot 2: added functional requirements for login, creating tasks, and completing tasks & \docdate \\
+  3.0 & Snapshot 3: added functional requirements for assigning tasks and due dates & \docdate \\
+  4.0 & Snapshot 4: added functional requirements for reminders and shared team boards, and updated the stored data & \docdate \\
   \bottomrule
 \end{tabularx}
 \newpage
@@ -100,13 +103,35 @@ allow a user to:
         backend over HTTP using a REST API. For example, the frontend sends
         a request to create a task, and the backend responds with the saved
         task.
-  \item \textbf{Backend to Database:} the backend stores and retrieves users
-        and tasks from the PostgreSQL database.
+  \item \textbf{Backend to Database:} the backend stores and retrieves users, 
+        tasks, notifications, and team boards from the PostgreSQL database.
   \item \textbf{Containerization:} the frontend, backend, and database each
         run in their own Docker container.
   \item \textbf{Reminders (planned):} users will be notified of upcoming
         due dates through in-app notifications.
 \end{itemize}
+
+%-----------------------------------------------------------
+% FUNCTIONAL REQUIREMENTS
+%-----------------------------------------------------------
+\section{Functional Requirements}
+
+\begin{tabularx}{\textwidth}{l X l}
+  \toprule
+  \textbf{ID} & \textbf{Requirement} & \textbf{Snapshot} \\
+  \midrule
+  FR-1 & The system shall let a user log in with an email and password. & 2 \\
+  FR-2 & The system shall let a logged-in user create a task with a title and description. & 2 \\
+  FR-3 & The system shall let a user mark a task as complete. & 2 \\
+  FR-4 & The system shall store users and tasks in the database. & 2 \\
+  FR-5 & The system shall let a user assign a task to a teammate. & 3 \\
+  FR-6 & The system shall let a user set a due date on a task. & 3 \\
+  FR-7 & The system shall show each user the tasks they created and the tasks assigned to them. & 3 \\
+  FR-8 & The system shall notify a user in the app when a task's due date is approaching. & 4 \\
+  FR-9 & The system shall let a user create a shared team board. & 4 \\
+  FR-10 & The system shall show all tasks on a team board to the members of that team. & 4 \\
+  \bottomrule
+\end{tabularx}
 
 %-----------------------------------------------------------
 % 3. LEGAL AND ETHICAL CONSIDERATIONS
@@ -117,8 +142,12 @@ allow a user to:
 The system stores the following data:
 \begin{itemize}
   \item \textbf{User accounts:} name, email address, and a password hash.
-  \item \textbf{Tasks:} title, description, completion status, the user who
-        created the task, and the user it is assigned to.
+  \item \textbf{Tasks:} title, description, completion status, due date,
+        the user who created the task, and the user it is assigned to.
+  \item \textbf{Notifications:} the reminder message, the task and user it
+        belongs to, and the time it was sent.
+  \item \textbf{Team boards:} the board name, the user who created it, and
+        the tasks on it.
 \end{itemize}
 Passwords must never be stored in plain text, and users should only be able
 to see tasks they created, were assigned, or share through a team.
