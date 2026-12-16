@@ -107,8 +107,8 @@ A typical interaction works as follows:
   \item[Server-side (backend):] handles authentication, task logic, and
         communication with the database. It exposes a REST API that the
         frontend calls over HTTP.
-  \item[Database:] a PostgreSQL database that stores users and tasks.
-  \item[Docker:] the frontend, backend, and database run in their own
+  \item[Database:] a PostgreSQL database that stores users, tasks,
+        notifications, and team boards.  \item[Docker:] the frontend, backend, and database run in their own
         container, so the whole system can be started the same way on any
         machine.
 \end{description}
