@@ -86,7 +86,7 @@ How to record:
 ## Script guide (about 3 min each)
 
 ### 1. Bryan: Pitch, SDD and SRS
-- Intro: "Hi, we're Group 5, the Rocket Developers, and this is Team Task Manager."
+- Intro: "Hi, we're Group 5, Rocket Developers, and this is Team Task Manager."
 - Problem: teams lose track of who is doing what and when it is due.
 - Who it's for: student groups and small teams.
 - Why it matters: one place for tasks, owners and deadlines means nothing gets forgotten.
