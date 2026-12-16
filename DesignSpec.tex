@@ -1,4 +1,5 @@
 \documentclass{article}
+\usepackage[margin=1in]{geometry}
 \begin{document}
 \title{Design Specification}
 \author{Group 5 - Team Task Manager}
@@ -6,26 +7,65 @@
 
 \section{Pages}
 \subsection{Login}
-The login page ...
+The Login page lets users enter their credentials. The frontend sends the
+login request to the backend, which checks the credentials against the
+database and returns the result.
+
 \subsection{Task List}
-...
+The Task List shows users the tasks assigned to them. Users can mark a task
+complete from the interface, and the backend saves the new status.
+
 \subsection{Create Task}
-...
+The Create Task page lets users enter a title and description for a new task.
+A task can also have a due date, and the backend saves the task in the
+database when the user submits it.
+
 \subsection{Assign Task}
-...
+The Assign Task page lets a user choose a teammate for a task. The backend
+saves the assignment so the teammate can see the task in their list.
+
 \subsection{Team Board}
-...
+The Team Board shows the team's tasks together on a shared board. Each
+task on the board is linked to that board in the database.
 
 \section{Parts}
 \subsection{Frontend}
-...
+The frontend is the web interface users open in their browser. Nginx serves
+the HTML and CSS pages styled with Bootstrap 5, and the frontend sends
+requests to the backend's REST API over HTTP.
+
 \subsection{Backend}
-...
+The backend handles authentication and task operations, including creating,
+assigning, and completing tasks. It exposes a REST API to the frontend and
+uses Spring Data JPA to access the database.
+
 \subsection{Database}
-...
+PostgreSQL stores users, tasks, notifications, and team boards. Task records
+track details such as the assignee, completion status, due date, and board
+association.
 
 \section{Tools}
-GitHub, Jira, TestRail, Docker, LaTeX. ...
+\subsection{GitHub}
+GitHub hosts the team's shared repository. Team members push their changes
+on branches for Bryan to merge.
+
+\subsection{Jira}
+Jira tracks the team's project work in sprints for each snapshot. The team
+uses it to assign work, track progress, and record bugs.
+
+\subsection{TestRail}
+TestRail organizes test cases for workflows such as login, task assignment,
+and reminders. The team uses test runs to record results for each snapshot
+that it tests.
+
+\subsection{Docker}
+Docker gives the frontend, backend, and database their own containers.
+Docker Compose defines the three services together.
+
+\subsection{LaTeX}
+The team writes project documents such as the SRS, SDD, and design
+specification in LaTeX. The team uses Overleaf to compile the documents
+and check the resulting PDFs.
 
 \section{Packages and Libraries}
 \begin{itemize}
