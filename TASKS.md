@@ -30,7 +30,7 @@ Start here:
 7. Message the group chat.
 Done when: no "..." is left in either file, both compile, and both are pushed.
 
-## NAME 3: Design Spec + Docker
+## Nathan: Design Spec + Docker
 Job: describe the system's pages, parts, and tools in one document, and write short Docker files for the three containers. Nothing needs to run.
 Files: DesignSpec.tex, docker-compose.yml, .env.example, docker/frontend/Dockerfile, docker/backend/Dockerfile, docker/db/Dockerfile. Due Tue Dec 15.
 
