@@ -1,6 +1,6 @@
 ## Timeline
 - Tue Dec 15: first drafts pushed (Name 2, Name 3), SDD/SRS revisions (Bryan)
-- Wed Dec 16: Jira, TestRail and diagram done (Name 4). Bryan merges everything and checks that all files compile.
+- Wed Dec 16: Jira, TestRail and diagram done (Robert). Bryan merges everything and checks that all files compile.
 - Thu Dec 17: record clips, send to Bryan
 - Fri Dec 18: submit.
 
@@ -55,7 +55,7 @@ Start here:
 9. Message the group chat.
 Done when: DesignSpec.tex compiles and the three Dockerfiles, docker-compose.yml, and .env.example are pushed.
 
-## NAME 4: Jira + TestRail + Workflow diagram
+## Robert: Jira + TestRail + Workflow diagram
 Your job: set up the Jira board, record test results in TestRail, and draw one diagram. These are done in websites, so the files you push are only the exported reports and the diagram.
 Files: testrail/ (reports), workflow/ (diagram). Due Wed Dec 16.
 
@@ -108,8 +108,8 @@ How to record:
 - Future work: read your 2-3 ideas.
 - README (show the file): what it contains, and how a user would get the project (download from GitHub, run docker-compose up, open it in the browser). Point out the Jira link.
 
-### 4. NAME 4: Jira, TestRail, workflow diagram
-- Intro: "Hi, I'm [name], and I worked on Jira, TestRail and the workflow diagram."
+### 4. Robert: Jira, TestRail, workflow diagram
+- Intro: "Hi, I'm [Robert], and I worked on Jira, TestRail and the workflow diagram."
 - Jira (show the board): the four sprints, a few tasks, who each was assigned to, and the bug tickets we planned for.
 - TestRail (show the reports): the test cases, and the run reports for Snapshots 2, 3 and 4. Say what passed and what failed, and why.
 - Workflow diagram (show the image): "A user opens the site in a browser. The frontend sends requests to the backend API, and the backend reads and writes the database. Only the backend can access the database."
